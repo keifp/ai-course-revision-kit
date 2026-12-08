@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Course Revision Kit – a sample for TESU</title>
+<style>
+:root{--red:#7a1f2b;--gold:#c99a2e;--ink:#15171c;--mute:#525866;--bg:#f5f4f2;--panel:#fff;--line:#dcd8d2;--ok:#1d6b3a;--okbg:#e3f2e8;--warn:#7a4a00;--warnbg:#fdf1d8;--ai:#eef1fb;--aiink:#24345e}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 "Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--red);color:#fff;padding:28px max(5vw,16px) 22px}
+header .bar{height:4px;width:72px;background:var(--gold);margin:0 0 14px}
+header h1{margin:0 0 6px;font-size:clamp(24px,3.4vw,32px);line-height:1.2}
+header p{margin:0;max-width:70ch;color:#f3e3e5}
+main{max-width:1000px;margin:0 auto;padding:20px max(4vw,14px) 48px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px;padding:0;list-style:none}
+.steps button{font:inherit;font-weight:600;border:2px solid var(--red);background:#fff;color:var(--red);border-radius:999px;padding:8px 16px;cursor:pointer}
+.steps button[aria-selected=true]{background:var(--red);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+.card h2{font-size:19px;margin:0 0 8px;color:var(--red)}
+.card h3{font-size:16px;margin:14px 0 6px}
+.who{font-size:14px;color:var(--mute);margin:0 0 4px}
+.ask{border-left:5px solid var(--gold);padding:10px 14px;background:#fffaf0;border-radius:0 8px 8px 0;margin:6px 0 4px}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{text-align:left;font:inherit;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.opt:hover{border-color:var(--red)}
+.opt[aria-pressed=true]{border-color:var(--red);background:#fbf1f2}
+.fb{margin-top:12px;padding:12px 14px;border-radius:8px;display:none}
+.fb.show{display:block}.fb.good{background:var(--okbg);color:#123d22}.fb.meh{background:var(--warnbg);color:#4d2f00}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:#f3e6e8;color:var(--red);margin-left:6px}
+.prompt{font-family:Consolas,Menlo,monospace;font-size:14px;background:#f7f7f9;border:1px solid var(--line);border-radius:8px;padding:12px;white-space:pre-wrap;margin:6px 0}
+.pair{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:820px){.pair{grid-template-columns:1fr 1fr}}
+.box{border-radius:10px;padding:12px 14px;border:1px solid var(--line)}
+.box.ai{background:var(--ai);color:var(--aiink)}
+.box.hu{background:var(--okbg);color:#123d22}
+.box h4{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.03em}
+.box ul{margin:0;padding-left:20px}
+.flag{background:#fff3c4;border-radius:4px;padding:0 3px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pills button{font:inherit;font-size:14px;border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.pills button[aria-pressed=true]{border-color:var(--red);background:#fbf1f2;font-weight:600}
+.chk{display:grid;gap:8px;margin-top:8px}
+.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--red)}
+.meter{height:12px;background:#e8e5e0;border-radius:999px;overflow:hidden;margin-top:12px}
+.meter span{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.score{font-weight:700;margin-top:6px}
+ol.flow{margin:8px 0 0;padding-left:22px}ol.flow li{margin:0 0 6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+.nav{display:flex;justify-content:space-between;margin-top:6px}
+.nav button{font:inherit;font-weight:600;background:var(--red);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+.nav button[disabled]{opacity:.35;cursor:default}
+footer{max-width:1000px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--mute);font-size:14px}
+footer a{color:var(--red);font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<div class="bar"></div>
+<h1>AI Course Revision Kit</h1>
+<p>A three-minute walk through one course revision request, from intake to launch check, showing where AI speeds the work and where a person signs off. Made by Keith Pace for the Instructional Designer and AI Learning Specialist role at Thomas Edison State University. The course, dean and SME are fictional.</p>
+</header>
+<main>
+<ul class="steps" role="tablist" aria-label="Revision stages">
+<li><button role="tab" aria-selected="true" data-s="0">1. Intake</button></li>
+<li><button role="tab" aria-selected="false" data-s="1">2. AI-drafted assets</button></li>
+<li><button role="tab" aria-selected="false" data-s="2">3. AI-infused activity</button></li>
+<li><button role="tab" aria-selected="false" data-s="3">4. Launch check</button></li>
+</ul>
+
+<!-- 1 INTAKE -->
+<section class="card stage" data-s="0">
+<p class="who">Revision request · School of Business and Management · fully online, 8-week term · term start in 6 weeks</p>
+<h2>MAN-3150 Workplace Conflict and Negotiation <span class="tag">Revision</span></h2>
+<div class="ask">“Students say the course feels like a reading list. Pass rates on the final case analysis dropped two terms in a row, and half the class works full time. We want it more practical and we want AI in it the right way. Can it be ready for the next term start?”<br><span class="who">— Assistant Dean (fictional), intake form</span></div>
+<p style="margin:14px 0 0;font-weight:600">You have six weeks. What goes first?</p>
+<div class="opts" id="o1"></div>
+<div class="fb" id="f1"></div>
+<h3>Project plan against the term start</h3>
+<table>
+<thead><tr><th>Week</th><th>ADDIE phase</th><th>Deliverable</th><th>AI help</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Analyze</td><td>Pass-rate and item data review; SME kickoff; outcomes check against program map</td><td>Summarize end-of-course survey comments by theme</td></tr>
+<tr><td>2</td><td>Design</td><td>Revised outcomes, course map, credit-hour estimate, assessment blueprint</td><td>Draft objective and rubric options for SME review</td></tr>
+<tr><td>3–4</td><td>Develop</td><td>Modules 1–8 built in Canvas from the TESU template; case-study activity</td><td>Draft scenarios, alt text, quiz banks; script repetitive page builds</td></tr>
+<tr><td>5</td><td>Implement</td><td>Accessibility, copyright and copy-edit pass; mentor guide</td><td>Flag reading level and missing alt text for a person to fix</td></tr>
+<tr><td>6</td><td>Evaluate</td><td>Launch check, sign-off, post-term data plan</td><td>None at sign-off: people approve</td></tr>
+</tbody></table>
+</section>
+
+<!-- 2 AI ASSETS -->
+<section class="card stage" data-s="1" hidden>
+<h2>Prompt templates the team can reuse <span class="tag">Human in the loop</span></h2>
+<p style="margin:0">Each template gives AI the TESU context, gets a fast first draft, and routes it to a designer and SME. Pick an asset to see the draft and what a person changed.</p>
+<div class="pills" id="p2"></div>
+<div class="prompt" id="pr"></div>
+<div class="pair">
+<div class="box ai"><h4>AI first draft</h4><div id="draft"></div></div>
+<div class="box hu"><h4>After designer + SME review</h4><div id="final"></div></div>
+</div>
+<p class="who" id="why" style="margin-top:10px"></p>
+</section>
+
+<!-- 3 ACTIVITY -->
+<section class="card stage" data-s="2" hidden>
+<h2>Module 5 activity: negotiate with an AI counterpart <span class="tag">Workforce skill</span></h2>
+<p style="margin:0 0 8px">Learners practice an interest-based negotiation with an AI role-play partner, then submit their own analysis. The AI is the sparring partner, never the author.</p>
+<ol class="flow">
+<li><strong>Brief.</strong> A shift-scheduling dispute between a night-shift supervisor and a union steward (fictional). Learner gets one side’s confidential interests.</li>
+<li><strong>Practice.</strong> Three rounds with an AI counterpart using a TESU-approved tool and a locked prompt. The AI holds firm on positions until the learner asks about interests.</li>
+<li><strong>Reflect.</strong> Learner pastes the transcript and writes a 400-word analysis: which moves opened interests, which closed them, what they would do at work.</li>
+<li><strong>Grade.</strong> The rubric scores the analysis and the application to the learner’s own job. The transcript is evidence, not the product.</li>
+</ol>
+<h3>Integrity check: which instruction would you give students?</h3>
+<div class="opts" id="o3"></div>
+<div class="fb" id="f3"></div>
+</section>
+
+<!-- 4 LAUNCH -->
+<section class="card stage" data-s="3" hidden>
+<h2>Launch check before the term start</h2>
+<p style="margin:0;color:var(--mute);font-size:15px">Tick what the revised course already meets.</p>
+<div class="chk" id="chk"></div>
+<div class="meter" aria-hidden="true"><span id="bar"></span></div>
+<p class="score" id="score" aria-live="polite"></p>
+</section>
+
+<div class="nav"><button id="prev" disabled>Back</button><button id="next">Next stage</button></div>
+</main>
+<footer>
+<p>Keith Pace · <a href="Keith-Pace-Resume.pdf">Résumé (PDF)</a> · keithpace@me.com</p>
+</footer>
+<script>
+const $=id=>document.getElementById(id);
+function choice(box,fb,opts){const o=$(box),f=$(fb);opts.forEach(([t,c,m])=>{const b=document.createElement("button");b.className="opt";b.setAttribute("aria-pressed","false");b.textContent=t;
+b.onclick=()=>{[...o.children].forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");f.className="fb show "+c;f.textContent=m;};o.appendChild(b);});}
+choice("o1","f1",[
+["Pull the item and pass-rate data on the final case analysis and meet the SME before touching any pages.","good","Strong first move. Two terms of falling pass rates on one assessment points to an alignment or practice gap. The data tells us which modules to rebuild and which to leave alone, so six weeks goes to the right places."],
+["Ask AI to rewrite all eight modules this week so there is time to polish.","meh","Fast, but it skips Analyze. AI can draft quickly once we know what to fix; rewriting everything first risks a polished course with the same gap."],
+["Add more readings and a second exam so students are better prepared.","meh","The feedback already says the course feels like a reading list. More content raises the workload for working adults without adding practice."]]);
+const A={
+obj:{label:"Learning objectives",prompt:"You are helping a TESU instructional designer revise MAN-3150 for adult online learners.\nProgram outcome: “Apply conflict-resolution strategies in workplace settings.”\nDraft 4 measurable module objectives for Module 5 (interest-based negotiation).\nUse one Bloom verb each, no ‘understand’ or ‘learn about’.\nReturn a table: objective | Bloom level | how it is assessed.",
+draft:"<ul><li>Understand the difference between positions and interests</li><li>Learn the steps of interest-based negotiation</li><li>Analyze a negotiation transcript</li><li>Apply negotiation skills <span class='flag'>in all workplace situations</span></li></ul>",
+final:"<ul><li>Distinguish positions from interests in a workplace dispute</li><li>Generate three options that serve both parties’ interests</li><li>Analyze your own negotiation transcript for moves that opened or closed interests</li><li>Propose how you would apply one strategy in your current job</li></ul>",
+why:"What a person fixed: two ‘understand/learn’ verbs the prompt told AI to avoid, and an overreaching claim. Each objective now maps to the Module 5 activity and rubric."},
+rub:{label:"Rubric",prompt:"Draft an analytic rubric for the Module 5 negotiation analysis (400 words).\nCriteria must match these objectives: [paste reviewed objectives].\n4 levels: Exemplary, Proficient, Developing, Beginning.\nScore the learner’s analysis and application to their own job, not the AI transcript.",
+draft:"<ul><li>Transcript quality (25%)</li><li>Analysis of moves (25%)</li><li>Grammar and length (25%)</li><li>Use of course concepts (25%)</li></ul>",
+final:"<ul><li>Identifies positions vs. interests with evidence (25%)</li><li>Analyzes moves that opened or closed interests (30%)</li><li>Applies one strategy to own workplace (30%)</li><li>Clear, organized writing with citations (15%)</li></ul>",
+why:"What a person fixed: AI scored the transcript, which the AI partly wrote. The reviewed rubric scores only the learner’s thinking and weights the workforce application, matching TESU’s focus on practical skills."},
+alt:{label:"Alt text",prompt:"Write alt text (under 125 characters) for this image in Module 5:\n[diagram: two circles labeled Supervisor and Steward, overlapping area labeled Shared interests: safe staffing, overtime cost].\nDescribe what the learner needs to understand, not the colors.",
+draft:"Two overlapping <span class='flag'>blue and orange</span> circles on a white background with text.",
+final:"Venn diagram: supervisor and steward interests overlap on safe staffing and overtime cost.",
+why:"What a person fixed: the draft described decoration and dropped the point of the image. Reviewed alt text carries the learning content, meeting WCAG 2.2 and TESU accessibility standards."}};
+const p2=$("p2");Object.entries(A).forEach(([k,v],i)=>{const b=document.createElement("button");b.textContent=v.label;b.setAttribute("aria-pressed",i?"false":"true");b.onclick=()=>{[...p2.children].forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");showA(k);};p2.appendChild(b);});
+function showA(k){const a=A[k];$("pr").textContent=a.prompt;$("draft").innerHTML=a.draft;$("final").innerHTML=a.final;$("why").textContent=a.why;}
+showA("obj");
+choice("o3","f3",[
+["“Use the AI partner only for the three practice rounds. Your analysis must be your own words; paste the transcript as evidence. Using AI to write the analysis is a violation of the academic integrity policy.”","good","Clear and fair. It names where AI is allowed, where it is not, and why, and ties it to TESU’s academic integrity policy. Because the rubric grades the learner’s own analysis and job application, the incentive points the right way."],
+["“Do not use AI anywhere in this course.”","meh","It contradicts the activity itself, and a blanket ban is hard to enforce for adult learners who use AI at work. Clear, scoped expectations work better."],
+["“Use AI however you like, just cite it.”","meh","Citing helps, but with no limits a learner could have AI write both the negotiation and the analysis, and the activity would no longer show what they can do."]]);
+const checks=["Objectives, activities and assessments align on the course map","Credit-hour estimate fits a 3-credit, 8-week course","Every image has reviewed alt text; videos are captioned","Third-party materials are OER, licensed or permission-cleared","AI use is explained to students and matches TESU AI policy","No student data or names go into AI tools; approved tool only","SME and Assistant Dean signed off on the final build","Mentor guide covers the AI activity and grading"];
+const ch=$("chk");checks.forEach((c,i)=>ch.insertAdjacentHTML("beforeend",'<label for="c'+i+'"><input type="checkbox" id="c'+i+'"><span>'+c+'</span></label>'));
+ch.querySelectorAll("input").forEach(x=>x.onchange=upd);
+function upd(){const all=[...ch.querySelectorAll("input")],n=all.filter(x=>x.checked).length;$("bar").style.width=(n/all.length*100)+"%";
+$("score").textContent=n===all.length?"All eight checks met. Ready for the term start.":n+" of "+all.length+" checks met.";}
+upd();
+let cur=0;const tabs=[...document.querySelectorAll(".steps button")],stages=[...document.querySelectorAll(".stage")];
+function go(i){cur=i;tabs.forEach((t,j)=>t.setAttribute("aria-selected",j===i?"true":"false"));stages.forEach((s,j)=>s.hidden=j!==i);
+$("prev").disabled=i===0;$("next").disabled=i===stages.length-1;window.scrollTo({top:0,behavior:"smooth"});}
+tabs.forEach((t,i)=>t.onclick=()=>go(i));$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+</script>
+</body>
+</html>
