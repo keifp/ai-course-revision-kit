@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student AI Use Guide – an AI learning design sample by Keith Pace</title>
+<meta name="description" content="The student side of the MAN-3150 revision: rewriting a vague AI policy into clear, assignment-by-assignment guidance with a disclosure statement.">
+<style>
+:root{--navy:#14325c;--teal:#0f7c80;--ink:#16191f;--mute:#555d6b;--bg:#f4f5f7;--panel:#fff;--line:#d9dde3;--bad:#9b2226;--badbg:#fbe9e9;--ok:#1d6b3a;--okbg:#e4f3ea;--warn:#8a5a00;--warnbg:#fff3d6}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.55 "Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--teal)}
+header{background:var(--navy);color:#fff;padding:28px max(5vw,16px) 22px}
+header .bar{height:4px;width:72px;background:#5fc7c9;margin:0 0 14px}
+header .kick{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#a9c4e4;margin:0 0 4px}
+header h1{margin:0 0 6px;font-size:clamp(24px,3.4vw,32px);line-height:1.2}
+header p{margin:0;max-width:72ch;color:#dbe5f2}
+header p a{color:#bfe9ea}
+main{max-width:1040px;margin:0 auto;padding:20px max(4vw,14px) 48px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+.card h2{font-size:19px;margin:0 0 8px;color:var(--navy)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tabs button{font:inherit;font-weight:600;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 16px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.progress{font-weight:600;color:var(--mute);margin:4px 0 12px}
+.progress b{color:var(--teal)}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.page{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:#fff}
+.page .crumb{font-size:13px;color:var(--mute)}
+.spot{all:unset;display:block;position:relative;border:2px dashed transparent;border-radius:8px;padding:6px 8px;margin:4px -8px;cursor:pointer}
+.spot:hover,.spot:focus-visible{border-color:#e0a800;background:#fffbe9}
+.spot.found{border-color:var(--bad);background:var(--badbg)}
+.spot.clean{border-color:var(--ok);background:var(--okbg)}
+.spot .num{display:none;position:absolute;top:-10px;right:-8px;background:var(--bad);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 7px}
+.spot.found .num{display:block}
+.spot.clean .num{display:block;background:var(--ok)}
+.item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:15px}
+.item .ic{flex:0 0 28px;height:28px;border-radius:6px;background:#eef2f7;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--navy)}
+.item small{display:block;color:var(--mute)}
+.side h3{margin:0 0 6px;font-size:16px}
+.note{border-left:4px solid var(--teal);background:#eef7f7;padding:10px 12px;border-radius:6px;margin:0 0 10px}
+.note.good{border-left-color:var(--ok);background:var(--okbg)}
+.note .tag{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--teal);margin-bottom:2px}
+.empty{color:var(--mute);font-style:italic}
+.after h2{font-size:22px;margin:4px 0 8px;color:var(--navy)}
+.after h3{font-size:17px;margin:14px 0 6px;color:var(--navy)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef2f7;color:var(--navy)}
+.tablewrap{overflow-x:auto}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.pill.bad{background:var(--badbg);color:var(--bad)}.pill.ok{background:var(--okbg);color:var(--ok)}.pill.warn{background:var(--warnbg);color:var(--warn)}
+select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid #8a93a1;border-radius:6px;background:#fff}
+.meter{height:12px;background:#e6e9ee;border-radius:999px;overflow:hidden;margin:6px 0 4px}
+.meter span{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0}
+.check input{margin-top:5px;width:18px;height:18px}
+.check small{display:block;color:var(--mute)}
+.btn{font:inherit;font-weight:700;background:var(--teal);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+.result{margin-top:10px}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:10px 16px 30px}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"></div>
+  <p class="kick">AI course revision kit, part three</p>
+  <h1>The student side: a clear AI use guide</h1>
+  <p>The <a href="../">course revision kit</a> and the <a href="../mentor-guide/">mentor guide</a> covered designers and mentors. This is what students see. Find what’s wrong with a typical draft policy, see the assignment-by-assignment guide, then build a disclosure statement. About three minutes.</p>
+</header>
+<main>
+  <div class="card">
+    <div class="tabs" role="group" aria-label="View"><button id="t0" data-view="v0" aria-pressed="true">1. Find the problems</button><button id="t1" data-view="v1" aria-pressed="false">2. Assignment guide</button><button id="t2" data-view="v2" aria-pressed="false">3. Disclosure builder</button></div>
+    <p class="progress" id="progressLine" aria-live="polite">Problems found: <b id="count">0</b> of 6</p>
+    <section id="v0" class="grid">
+      <div class="page" aria-label="Draft AI policy in the MAN-3150 syllabus"><div class="crumb">MAN-3150 › Syllabus › Use of AI (first draft)</div><button class="spot" data-i="0"><span class="num">1</span><span class="item"><span class="ic">1</span><span>“Use of AI tools is prohibited.”</span></span></button><button class="spot" data-i="1"><span class="num">2</span><span class="item"><span class="ic">2</span><span>Week 4: complete the AI negotiation role-play</span></span></button><button class="spot" data-i="2"><span class="num">3</span><span class="item"><span class="ic">3</span><span>“AI detection software will be used on all submissions.”</span></span></button><button class="spot" data-i="3"><span class="num">4</span><span class="item"><span class="ic">✓</span><span>Academic integrity policy linked</span></span></button><button class="spot" data-i="4"><span class="num">5</span><span class="item"><span class="ic">4</span><span>No way to say how AI was used</span></span></button><button class="spot" data-i="5"><span class="num">6</span><span class="item"><span class="ic">5</span><span>No examples of acceptable use</span></span></button><button class="spot" data-i="6"><span class="num">7</span><span class="item"><span class="ic">6</span><span>“Use any AI tool you like for the role-play.”<small>No guidance on data or privacy</small></span></span></button><button class="spot" data-i="7"><span class="num">8</span><span class="item"><span class="ic">✓</span><span>Accessibility services statement included</span></span></button></div>
+      <aside class="side" aria-live="polite">
+        <h3>What still needs work?</h3>
+        <p class="empty" id="hint">Tap anything that looks off. Some items are already fixed; the page will tell you which.</p>
+        <div id="notes"></div>
+      </aside>
+    </section>
+    <section id="v1" hidden><p>One line per assignment, so students never guess.</p><div class="tablewrap"><table><tr><th scope="col">Assignment</th><th scope="col">AI use</th><th scope="col">What that means</th></tr><tr><td>Week 2 case analysis</td><td><span class="pill ok">Allowed with disclosure</span></td><td>Brainstorm or outline with AI; the analysis and wording are yours.</td></tr><tr><td>Week 4 negotiation role-play</td><td><span class="pill ok">Required</span></td><td>Run the role-play with the approved tool; submit the transcript and your reflection.</td></tr><tr><td>Week 5 reflection paper</td><td><span class="pill bad">Not allowed</span></td><td>This is about your judgment; write it yourself.</td></tr><tr><td>Week 6 final plan</td><td><span class="pill warn">Allowed with disclosure</span></td><td>Editing and formatting help is fine; say what you used.</td></tr></table></div><p style="font-size:14px;color:var(--mute)">Mentors grade the process: drafts, the disclosure and the reflection, not a detector score.</p></section><section id="v2" hidden><div class="after"><h2>Disclosure statement</h2><p>Students paste one short statement at the end of each submission:</p>
+<p style="background:#eef7f7;border-left:4px solid var(--teal);padding:10px 12px;border-radius:6px"><i>“I used [tool] to [brainstorm / outline / check grammar / run the role-play]. I reviewed and revised everything it produced. The analysis and final wording are my own.”</i></p>
+<p>Mentors look for the statement, not for AI. A missing statement on an AI-required assignment is a conversation, not a violation.</p></div></section>
+  </div>
+  <div class="card">
+    <h2>About this sample</h2>
+    <p>Built by Keith Pace for the Instructional Designer and AI Learning Specialist application, as the next step after <a href="../mentor-guide/">the mentor guide</a>. Everything in it is invented for illustration. The method is the one I use for responsible AI in courses: be explicit per assignment, design for honest disclosure, and protect student and employer data.</p><p><a href="../Keith-Pace-Resume.pdf">Résumé (PDF)</a> · <a href="https://keithpace.com">Portfolio</a></p>
+  </div>
+</main>
+<footer>Sample work by Keith Pace · keithpace@me.com</footer>
+<script>
+const ISSUES=[{"t": "Blanket ban", "tag": "Clarity", "why": "A ban in the syllabus conflicts with an assignment that requires AI.", "fix": "Say, per assignment, what is allowed, what is required, and what isn\u2019t."}, {"t": "Required AI, banned AI", "tag": "Alignment", "why": "Week 4 requires the tool the policy forbids. Students can\u2019t comply with both.", "fix": "The guide names the role-play as AI-required."}, {"t": "Detection as the deterrent", "tag": "Trust / equity", "why": "Detectors misfire, often on multilingual writers, and the threat erodes trust.", "fix": "Rely on process: drafts, disclosure and reflection."}, {"t": "Integrity policy linked", "ok": true, "why": "The university policy stays the reference."}, {"t": "No disclosure method", "tag": "Integrity", "why": "Students who use AI honestly have no way to say so.", "fix": "A short disclosure statement on every submission."}, {"t": "No examples", "tag": "Clarity", "why": "Adult learners need to see the line, not guess it.", "fix": "Two examples per level: allowed, allowed with disclosure, not allowed."}, {"t": "No privacy guidance", "tag": "Data privacy", "why": "Students may paste employer or personal data into public tools.", "fix": "Use approved tools; never paste confidential workplace data."}, {"t": "Accessibility statement", "ok": true, "why": "Present and current."}];
+const TOTAL=6;
+const DONE_MSG="Open <b>Assignment guide</b> for the rewrite.";
+
+const found=new Set();
+const notes=document.getElementById('notes'),count=document.getElementById('count'),hint=document.getElementById('hint');
+document.querySelectorAll('.spot').forEach(b=>{
+  const i=+b.dataset.i;
+  b.setAttribute('aria-label','Check item '+(i+1));
+  b.addEventListener('click',()=>{if(found.has(i))return;found.add(i);
+    const it=ISSUES[i];hint.hidden=true;
+    const d=document.createElement('div');
+    if(it.ok){b.classList.add('clean');d.className='note good';d.innerHTML='<span class="tag">Already fixed</span><br><b>'+it.t+'</b><br>'+it.why;}
+    else{b.classList.add('found');d.className='note';d.innerHTML='<span class="tag">'+it.tag+'</span><br><b>'+it.t+'</b><br>'+it.why+'<br><i>Fix:</i> '+it.fix;}
+    notes.prepend(d);
+    const n=[...found].filter(k=>!ISSUES[k].ok).length;count.textContent=n;
+    if(n===TOTAL&&!document.getElementById('done')){const e=document.createElement('p');e.id='done';e.innerHTML='<b>All '+TOTAL+' found.</b> '+DONE_MSG;notes.prepend(e);}
+  });
+});
+const tabIds=[...document.querySelectorAll('.tabs button')].map(b=>b.id);
+tabIds.forEach(id=>document.getElementById(id).addEventListener('click',()=>{
+  tabIds.forEach(b=>{const el=document.getElementById(b);el.setAttribute('aria-pressed',b===id);document.getElementById(el.dataset.view).hidden=b!==id;});
+  document.getElementById('progressLine').hidden=id!==tabIds[0];
+}));
+
+
+document.querySelectorAll('.checkChoices').forEach(btn=>btn.addEventListener('click',()=>{
+  const sec=btn.closest('section');let right=0,n=0;
+  sec.querySelectorAll('select[data-ans]').forEach(s=>{n++;const td=s.closest('tr').querySelector('.why');const ok=s.value===s.dataset.ans;if(ok)right++;
+    td.innerHTML='<span class="pill '+(ok?'ok':'warn')+'">'+s.dataset.ans+'</span> '+td.dataset.why;});
+  sec.querySelector('.result').innerHTML='<b>'+right+' of '+n+'</b> match my calls. Where we differ is usually worth a short conversation.';
+}));
+document.querySelectorAll('.pchk').forEach(c=>c.addEventListener('change',()=>{
+  const all=document.querySelectorAll('.pchk'),n=[...all].filter(x=>x.checked).length;
+  const d=document.getElementById('pdone'),b=document.getElementById('pbar');if(d)d.textContent=n;if(b)b.style.width=(100*n/all.length)+'%';
+}));
+
+</script>
+</body>
+</html>
